@@ -128,3 +128,16 @@ class DataTransformation:
 
         except Exception as e:
             raise CustomException(e, sys)
+
+if __name__ == "__main__":
+    obj = DataTransformation()
+
+    train_arr, test_arr, preprocessor_path = obj.initiate_data_transformation(
+        "artifacts/train.csv",
+        "artifacts/test.csv"
+    )
+
+    print("Data Transformation Completed Successfully!")
+    print("Train array shape:", train_arr.shape)
+    print("Test array shape:", test_arr.shape)
+    print("Preprocessor saved at:", preprocessor_path)
